@@ -32,8 +32,8 @@
         "locator": "Section 4, p. 9, Conjecture 1. The coefficients are defined at the end of p. 7 (Section 3), property P_j at the beginning of p. 8, and the ratio at the beginning of p. 9.",
         "path": "README.md",
         "prior_credit": "Castaño-Bernard and Luca posed the conjecture in the 2020 preprint. TrureTuring’s fixed refutation at order k = 0 constructs an infinite allowed-part set satisfying every positive-index deletion condition and giving arbitrarily late strict increases of the ratio. A counterexample at k = 0 refutes the universally quantified Conjecture 1.",
-        "revision": "117bd53d4d0f326e51070c53f3efaaf61467c851",
-        "sha256": "03ca2f9b691134dd059c06023f842c59f2de38580d88b1c2697c0baad3cc26d1"
+        "revision": "a66018dd8767317be862ab23d19e7878468ee50a",
+        "sha256": "ef4813d1ed5d22d44a94386d9b40840de6954344b1a42768331aaeed7fbd0020"
       },
       "state": "preparing",
       "target_digest": "1113f337d3c459d58d4890726fd097341ff39deaee53ea02b6430d62d1f07357"
