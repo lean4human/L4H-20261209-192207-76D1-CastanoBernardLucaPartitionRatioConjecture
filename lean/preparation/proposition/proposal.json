@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A\\subseteq\\mathbb{Z}_{>0}$, and let $p_A(n)$ count unordered partitions of $n$ into parts from $A$, with $p_A(0)=1$. For every integer $k$, define $p_A^{(k)}(n)$ by the formal power series identity",
+      "id": "restricted-partitions",
+      "lean_fragment": "/-- The number of unordered partitions of n with all parts in A. -/\nnoncomputable def CBLPartitionRatio.coefficient (A : Set ℕ) (n : ℕ) : ℕ :=\n  by\n  classical\n  exact (Nat.Partition.restricted n (fun a => a ∈ A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A\\subseteq\\mathbb{Z}_{>0}$, and let $p_A(n)$ count unordered partitions of $n$ into parts from $A$, with $p_A(0)=1$. For every integer $k$, define $p_A^{(k)}(n)$ by the formal power series identity\n\n$$\n\\sum_{n\\ge 0}p_A^{(k)}(n)X^n=(1-X)^k\\prod_{a\\in A}\\frac{1}{1-X^a}.\n$$",
+      "id": "integer-order-coefficients",
+      "lean_fragment": "/-- Multiplication by 1 - X on coefficients, with zero extension at degree -1. -/\ndef CBLPartitionRatio.difference (f : ℕ → ℚ) (n : ℕ) : ℚ :=\n  f n - (if n = 0 then 0 else f (n - 1))\n\n/-- Multiplication by (1 - X)⁻¹ on coefficients. -/\ndef CBLPartitionRatio.summatory (f : ℕ → ℚ) (n : ℕ) : ℚ :=\n  ∑ i ∈ Finset.range (n + 1), f i\n\n/-- Coefficients of (1 - X)^k times the ordinary restricted partition series. -/\nnoncomputable def CBLPartitionRatio.coefficientAtOrder (A : Set ℕ) (k : ℤ) :\n    ℕ → ℚ :=\n  match k with\n  | Int.ofNat m =>\n    Function.iterate CBLPartitionRatio.difference m\n      (fun n => (CBLPartitionRatio.coefficient A n : ℚ))\n  | Int.negSucc m =>\n    Function.iterate CBLPartitionRatio.summatory (m + 1)\n      (fun n => (CBLPartitionRatio.coefficient A n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $p_A^{(k)}(-1)=0$ and define the ratio wherever its denominator is nonzero:\n\n$$\n\\rho_A^{(k)}(n)=\\frac{p_A^{(k+1)}(n)}{p_A^{(k)}(n)}\n=\\frac{p_A^{(k)}(n)-p_A^{(k)}(n-1)}{p_A^{(k)}(n)}.\n$$",
+      "id": "adjacent-ratio-definition",
+      "lean_fragment": "/-- The ratio p^(k+1)(n) / p^(k)(n), using the difference formula of §4. -/\nnoncomputable def CBLPartitionRatio.ratio (A : Set ℕ) (k : ℤ) (n : ℕ) : ℚ :=\n  CBLPartitionRatio.difference (CBLPartitionRatio.coefficientAtOrder A k) n /\n    CBLPartitionRatio.coefficientAtOrder A k n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonnegative integer $j$, property $P_j$ means $|A|>j$ and $\\gcd(A\\setminus S)=1$ for every subset $S\\subseteq A$ with $|S|=j$. For negative $j$ the deletion condition is vacuous. Thus the hypothesis requires every $P_j$ with $j\\ge 0$ and $j>k$. In particular $A$ is infinite. Under these hypotheses the coefficients at order $k$ are eventually positive, by the Bateman–Erdős result recalled in Section 4. Lean uses successive backward differences for positive orders and successive partial sums for negative orders, and compares adjacent ratios at positive indices with both denominators positive.",
+      "id": "bateman-erdos-deletion-property",
+      "lean_fragment": "/-- Bateman–Erdős deletion property P_j for nonnegative j. -/\ndef CBLPartitionRatio.deletionProperty (A : Set ℕ) (j : ℕ) : Prop :=\n  (j : ℕ∞) < A.encard ∧\n    ∀ S : Finset ℕ, S.card = j → (S : Set ℕ) ⊆ A →\n      ∀ a : ℕ, (∀ b ∈ A \\ (S : Set ℕ), a ∣ b) → a = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that, for every $k\\in\\mathbb{Z}$ and every such $A$ satisfying $P_{k+1},P_{k+2},\\ldots$, there exists an $N\\ge 1$ such that for all integers $n\\ge N$,",
+      "id": "universal-deletion-hypotheses",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (k : ℤ) (A : Set ℕ), (∀ a ∈ A, 0 < a) →\n    (∀ j : ℕ, k < (j : ℤ) → CBLPartitionRatio.deletionProperty A j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that, for every $k\\in\\mathbb{Z}$ and every such $A$ satisfying $P_{k+1},P_{k+2},\\ldots$, there exists an $N\\ge 1$ such that for all integers $n\\ge N$,\n\n$$\n\\rho_A^{(k)}(n+1)<\\rho_A^{(k)}(n)?\n$$",
+      "id": "eventual-strict-decrease",
+      "lean_fragment": "      ∃ N : ℕ, ∀ n ≥ N, 0 < n →\n        0 < CBLPartitionRatio.coefficientAtOrder A k n →\n        0 < CBLPartitionRatio.coefficientAtOrder A k (n + 1) →\n        CBLPartitionRatio.ratio A k (n + 1) < CBLPartitionRatio.ratio A k n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a66018dd8767317be862ab23d19e7878468ee50a",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the full eventual strict decrease question for all integer orders and all admissible allowed-part sets. The cited TrureTuring theorem refutes its order-zero instance, which suffices to refute the full statement.",
+      "credit": "Carlos Castaño-Bernard and Florian Luca posed Conjecture 1 in §4 of arXiv:2011.14601v1. The paper attributes the deletion criterion and the eventual positivity used here to Bateman and Erdős. The cited counterexample at order zero is due to the TrureTuring team.",
+      "motivation": "The conjecture extends eventual strict log-concavity to the integer-order transforms of restricted partition counts under the stated deletion hypotheses. The paper relates the order −1 case to a Tauberian proof of Petersson’s partition limit formula.",
+      "statement": "Let $A\\subseteq\\mathbb{Z}_{>0}$, and let $p_A(n)$ count unordered partitions of $n$ into parts from $A$, with $p_A(0)=1$. For every integer $k$, define $p_A^{(k)}(n)$ by the formal power series identity\n\n$$\n\\sum_{n\\ge 0}p_A^{(k)}(n)X^n=(1-X)^k\\prod_{a\\in A}\\frac{1}{1-X^a}.\n$$\n\nSet $p_A^{(k)}(-1)=0$ and define the ratio wherever its denominator is nonzero:\n\n$$\n\\rho_A^{(k)}(n)=\\frac{p_A^{(k+1)}(n)}{p_A^{(k)}(n)}\n=\\frac{p_A^{(k)}(n)-p_A^{(k)}(n-1)}{p_A^{(k)}(n)}.\n$$\n\nIs it true that, for every $k\\in\\mathbb{Z}$ and every such $A$ satisfying $P_{k+1},P_{k+2},\\ldots$, there exists an $N\\ge 1$ such that for all integers $n\\ge N$,\n\n$$\n\\rho_A^{(k)}(n+1)<\\rho_A^{(k)}(n)?\n$$",
+      "title": "Castaño–Bernard–Luca Conjecture 1 on eventual monotonicity of partition ratios"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化所有整数阶和所有满足条件的部件集上的最终严格递减。TrureTuring 的固定声明否证零阶特例，因而否证全称目标。",
+      "credit": "Carlos Castaño-Bernard 与 Florian Luca 在 arXiv:2011.14601v1 第 4 节提出猜想 1。删除性质及所用的最终正性来自原文所引的 Bateman–Erdős 结果，零阶反例归于 TrureTuring 团队。",
+      "motivation": "原猜想将分拆计数的最终严格对数凹性推广到满足指定删除条件的受限分拆序列，涵盖各整数阶的差分和累加。原文还说明负一阶如何关联 Petersson 分拆极限公式的一条 Tauber 型证明途径。",
+      "statement": "设 $A\\subseteq\\mathbb{Z}_{>0}$，以 $p_A(n)$ 表示将 $n$ 无序分拆为取自 $A$ 的若干部分的方案数，且 $p_A(0)=1$。对任意整数 $k$，通过下列形式幂级数恒等式定义 $p_A^{(k)}(n)$：\n\n$$\n\\sum_{n\\ge 0}p_A^{(k)}(n)X^n=(1-X)^k\\prod_{a\\in A}\\frac{1}{1-X^a}.\n$$\n\n约定 $p_A^{(k)}(-1)=0$，在分母非零时定义比值\n\n$$\n\\rho_A^{(k)}(n)=\\frac{p_A^{(k+1)}(n)}{p_A^{(k)}(n)}\n=\\frac{p_A^{(k)}(n)-p_A^{(k)}(n-1)}{p_A^{(k)}(n)}.\n$$\n\n是否对所有 $k\\in\\mathbb{Z}$ 及满足 $P_{k+1},P_{k+2},\\ldots$ 的上述集合 $A$，都存在 $N\\ge 1$，使得对每个整数 $n\\ge N$ 有\n\n$$\n\\rho_A^{(k)}(n+1)<\\rho_A^{(k)}(n)?\n$$",
+      "title": "Castaño–Bernard–Luca 猜想 1：整数分拆系数比的最终单调性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-192207-76D1-CastanoBernardLucaPartitionRatioConjecture",
+  "review_scope": {
+    "boundary_cases": "The empty partition gives coefficient one at zero. The backward difference uses zero at degree minus one. A positive tail threshold can always be obtained by enlarging N, and eventual positivity excludes zero denominators on that tail.",
+    "correspondence": {
+      "conclusion": "For each admissible pair there is a threshold after which each adjacent ratio is strictly smaller than its predecessor. Eventual positivity makes the guards on both denominators equivalent to this tail assertion.",
+      "correspondence": "The manuscript clauses anchor the count, integer-order transform, ratio, deletion predicate, quantifiers, and conclusion to the exact frozen Lean source. The display-only repair and new attribution do not change the audited statement.",
+      "definitions": "Restricted unordered Nat.Partitions give the ordinary series. Backward differences and inclusive partial sums implement integer powers of (1 − X), and the order-k ratio is the order-k backward difference divided by the order-k coefficient. Finset deletions and the common-divisor test express P_j.",
+      "hypotheses": "Every integer k and every set A of positive natural parts is quantified. Each nonnegative j strictly greater than k must satisfy P_j, and negative-index conditions in the paper are automatic.",
+      "reviewer": "site-review-fbqcAwbBBMLO6eZvp8Sc2NkdQ0mNB1WAXik83rOSnog",
+      "scope": "The target is the full universal conjecture. TrureTuring’s refutation of the order-zero specialization suffices for its negation. The negative-one special case and the distinct non-archimedean questions are outside the refutation claim.",
+      "source_statement": "Castaño-Bernard and Luca, On Petersson’s partition limit formula, arXiv:2011.14601v1, §4 p. 9, Conjecture 1. Section 3, pp. 6–8 and §4 p. 9 give the underlying count, powers, deletion property, and ratio."
+    },
+    "dependencies": "The frozen target uses Mathlib partition counts, Finset sums, cardinality and rational arithmetic. The equivalence with the unguarded paper statement uses the Bateman–Erdős result cited in §4. The separate disproof imports the fixed TrureTuring theorem.",
+    "domains": "Allowed parts and coefficient indices are natural numbers with part zero excluded. The order is an integer, nonnegative deletion sizes index finite sets, and coefficient ratios are rational.",
+    "nonvacuity": "All positive natural numbers give an admissible set for every k since any finite deletion leaves consecutive positive integers. For each admissible A, the deletions imply infinity and the paper's positivity result applies on a common tail for n and n+1.",
+    "preparer": "site-publication-a66018dd8767317be862ab23d19e7878468ee50a",
+    "reviewer": "site-review-fbqcAwbBBMLO6eZvp8Sc2NkdQ0mNB1WAXik83rOSnog",
+    "source_sha256": "ef4813d1ed5d22d44a94386d9b40840de6954344b1a42768331aaeed7fbd0020",
+    "target_digest": "1113f337d3c459d58d4890726fd097341ff39deaee53ea02b6430d62d1f07357"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Carlos Castaño-Bernard",
+      "Florian Luca"
+    ],
+    "locator": "Section 4, p. 9, Conjecture 1. The coefficients are defined at the end of p. 7 (Section 3), property P_j at the beginning of p. 8, and the ratio at the beginning of p. 9.",
+    "path": "README.md",
+    "prior_credit": "Castaño-Bernard and Luca posed the conjecture in the 2020 preprint. TrureTuring’s fixed refutation at order k = 0 constructs an infinite allowed-part set satisfying every positive-index deletion condition and giving arbitrarily late strict increases of the ratio. A counterexample at k = 0 refutes the universally quantified Conjecture 1.",
+    "revision": "a66018dd8767317be862ab23d19e7878468ee50a",
+    "sha256": "ef4813d1ed5d22d44a94386d9b40840de6954344b1a42768331aaeed7fbd0020"
+  },
+  "source_digest": "ef4813d1ed5d22d44a94386d9b40840de6954344b1a42768331aaeed7fbd0020",
+  "sources": {
+    "README.md": {
+      "sha256": "ef4813d1ed5d22d44a94386d9b40840de6954344b1a42768331aaeed7fbd0020"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The number of unordered partitions of n with all parts in A. -/\nnoncomputable def CBLPartitionRatio.coefficient (A : Set ℕ) (n : ℕ) : ℕ :=\n  by\n  classical\n  exact (Nat.Partition.restricted n (fun a => a ∈ A)).card\n\n/-- Multiplication by 1 - X on coefficients, with zero extension at degree -1. -/\ndef CBLPartitionRatio.difference (f : ℕ → ℚ) (n : ℕ) : ℚ :=\n  f n - (if n = 0 then 0 else f (n - 1))\n\n/-- Multiplication by (1 - X)⁻¹ on coefficients. -/\ndef CBLPartitionRatio.summatory (f : ℕ → ℚ) (n : ℕ) : ℚ :=\n  ∑ i ∈ Finset.range (n + 1), f i\n\n/-- Coefficients of (1 - X)^k times the ordinary restricted partition series. -/\nnoncomputable def CBLPartitionRatio.coefficientAtOrder (A : Set ℕ) (k : ℤ) :\n    ℕ → ℚ :=\n  match k with\n  | Int.ofNat m =>\n    Function.iterate CBLPartitionRatio.difference m\n      (fun n => (CBLPartitionRatio.coefficient A n : ℚ))\n  | Int.negSucc m =>\n    Function.iterate CBLPartitionRatio.summatory (m + 1)\n      (fun n => (CBLPartitionRatio.coefficient A n : ℚ))\n\n/-- The ratio p^(k+1)(n) / p^(k)(n), using the difference formula of §4. -/\nnoncomputable def CBLPartitionRatio.ratio (A : Set ℕ) (k : ℤ) (n : ℕ) : ℚ :=\n  CBLPartitionRatio.difference (CBLPartitionRatio.coefficientAtOrder A k) n /\n    CBLPartitionRatio.coefficientAtOrder A k n\n\n/-- Bateman–Erdős deletion property P_j for nonnegative j. -/\ndef CBLPartitionRatio.deletionProperty (A : Set ℕ) (j : ℕ) : Prop :=\n  (j : ℕ∞) < A.encard ∧\n    ∀ S : Finset ℕ, S.card = j → (S : Set ℕ) ⊆ A →\n      ∀ a : ℕ, (∀ b ∈ A \\ (S : Set ℕ), a ∣ b) → a = 1\n\n/-- Castaño-Bernard and Luca, Conjecture 1, for every integer order k.\nThe deletion hypotheses of the paper imply eventual positivity of the coefficients. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℤ) (A : Set ℕ), (∀ a ∈ A, 0 < a) →\n    (∀ j : ℕ, k < (j : ℤ) → CBLPartitionRatio.deletionProperty A j) →\n      ∃ N : ℕ, ∀ n ≥ N, 0 < n →\n        0 < CBLPartitionRatio.coefficientAtOrder A k n →\n        0 < CBLPartitionRatio.coefficientAtOrder A k (n + 1) →\n        CBLPartitionRatio.ratio A k (n + 1) < CBLPartitionRatio.ratio A k n\n",
+    "state": "preparing",
+    "target_digest": "1113f337d3c459d58d4890726fd097341ff39deaee53ea02b6430d62d1f07357"
+  },
+  "target_id": "proposition"
+}
