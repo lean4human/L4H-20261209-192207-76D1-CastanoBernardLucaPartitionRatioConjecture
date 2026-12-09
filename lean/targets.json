@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-192207-76D1-CastanoBernardLucaPartitionRatioConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A\\subseteq\\mathbb{Z}_{>0}$, and let $p_A(n)$ count unordered partitions of $n$ into parts from $A$, with $p_A(0)=1$. For every integer $k$, define $p_A^{(k)}(n)$ by the formal power series identity\n\n$$\n\\sum_{n\\ge 0}p_A^{(k)}(n)X^n=(1-X)^k\\prod_{a\\in A}\\frac{1}{1-X^a}.\n$$\n\nSet $p_A^{(k)}(-1)=0$ and define the ratio wherever its denominator is nonzero:\n\n$$\n\\rho_A^{(k)}(n)=\\frac{p_A^{(k+1)}(n)}{p_A^{(k)}(n)}\n=\\frac{p_A^{(k)}(n)-p_A^{(k)}(n-1)}{p_A^{(k)}(n)}.\n$$\n\nIs it true that, for every $k\\in\\mathbb{Z}$ and every such $A$ satisfying $P_{k+1},P_{k+2},\\ldots$, there exists an $N\\ge 1$ such that for all integers $n\\ge N$,\n\n$$\n\\rho_A^{(k)}(n+1)<\\rho_A^{(k)}(n)?\n$$",
+          "title": "Castaño–Bernard–Luca Conjecture 1 on eventual monotonicity of partition ratios",
+          "value": "The conjecture generalizes eventual strict log-concavity of partition numbers to successive differences and partial sums of arbitrary restricted partition sequences. The order $k=-1$ is related to the Tauberian route to Petersson’s partition limit formula discussed in Section 4."
+        },
+        "zh": {
+          "statement": "设 $A\\subseteq\\mathbb{Z}_{>0}$，以 $p_A(n)$ 表示将 $n$ 无序分拆为取自 $A$ 的若干部分的方案数，且 $p_A(0)=1$。对任意整数 $k$，通过下列形式幂级数恒等式定义 $p_A^{(k)}(n)$：\n\n$$\n\\sum_{n\\ge 0}p_A^{(k)}(n)X^n=(1-X)^k\\prod_{a\\in A}\\frac{1}{1-X^a}.\n$$\n\n约定 $p_A^{(k)}(-1)=0$，在分母非零时定义比值\n\n$$\n\\rho_A^{(k)}(n)=\\frac{p_A^{(k+1)}(n)}{p_A^{(k)}(n)}\n=\\frac{p_A^{(k)}(n)-p_A^{(k)}(n-1)}{p_A^{(k)}(n)}.\n$$\n\n是否对所有 $k\\in\\mathbb{Z}$ 及满足 $P_{k+1},P_{k+2},\\ldots$ 的上述集合 $A$，都存在 $N\\ge 1$，使得对每个整数 $n\\ge N$ 有\n\n$$\n\\rho_A^{(k)}(n+1)<\\rho_A^{(k)}(n)?\n$$",
+          "title": "Castaño–Bernard–Luca 猜想 1：整数分拆系数比的最终单调性",
+          "value": "该猜想把分拆数的最终严格对数凹性推广到任意受限分拆序列的高阶差分与累加。$k=-1$ 的情形与原文第 4 节讨论的通过 Tauber 型定理推导 Petersson 分拆极限公式的途径有关。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Carlos Castaño-Bernard",
+          "Florian Luca"
+        ],
+        "locator": "Section 4, p. 9, Conjecture 1. The coefficients are defined at the end of p. 7 (Section 3), property P_j at the beginning of p. 8, and the ratio at the beginning of p. 9.",
+        "path": "README.md",
+        "prior_credit": "Castaño-Bernard and Luca posed the conjecture in the 2020 preprint. TrureTuring’s fixed refutation at order k = 0 constructs an infinite allowed-part set satisfying every positive-index deletion condition and giving arbitrarily late strict increases of the ratio. A counterexample at k = 0 refutes the universally quantified Conjecture 1.",
+        "revision": "117bd53d4d0f326e51070c53f3efaaf61467c851",
+        "sha256": "03ca2f9b691134dd059c06023f842c59f2de38580d88b1c2697c0baad3cc26d1"
+      },
+      "state": "preparing",
+      "target_digest": "1113f337d3c459d58d4890726fd097341ff39deaee53ea02b6430d62d1f07357"
+    }
+  }
 }
