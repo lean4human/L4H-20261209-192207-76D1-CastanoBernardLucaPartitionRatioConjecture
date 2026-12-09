@@ -24,6 +24,30 @@
           "value": "该猜想把分拆数的最终严格对数凹性推广到任意受限分拆序列的高阶差分与累加。$k=-1$ 的情形与原文第 4 节讨论的通过 Tauber 型定理推导 Petersson 分拆极限公式的途径有关。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty partition gives coefficient one at zero. The backward difference uses zero at degree minus one. A positive tail threshold can always be obtained by enlarging N, and eventual positivity excludes zero denominators on that tail.",
+        "correspondence": {
+          "conclusion": "For each admissible pair there is a threshold after which each adjacent ratio is strictly smaller than its predecessor. Eventual positivity makes the guards on both denominators equivalent to this tail assertion.",
+          "correspondence": "The manuscript clauses anchor the count, integer-order transform, ratio, deletion predicate, quantifiers, and conclusion to the exact frozen Lean source. The display-only repair and new attribution do not change the audited statement.",
+          "definitions": "Restricted unordered Nat.Partitions give the ordinary series. Backward differences and inclusive partial sums implement integer powers of (1 − X), and the order-k ratio is the order-k backward difference divided by the order-k coefficient. Finset deletions and the common-divisor test express P_j.",
+          "hypotheses": "Every integer k and every set A of positive natural parts is quantified. Each nonnegative j strictly greater than k must satisfy P_j, and negative-index conditions in the paper are automatic.",
+          "reviewer": "site-review-fbqcAwbBBMLO6eZvp8Sc2NkdQ0mNB1WAXik83rOSnog",
+          "scope": "The target is the full universal conjecture. TrureTuring’s refutation of the order-zero specialization suffices for its negation. The negative-one special case and the distinct non-archimedean questions are outside the refutation claim.",
+          "source_statement": "Castaño-Bernard and Luca, On Petersson’s partition limit formula, arXiv:2011.14601v1, §4 p. 9, Conjecture 1. Section 3, pp. 6–8 and §4 p. 9 give the underlying count, powers, deletion property, and ratio."
+        },
+        "dependencies": "The frozen target uses Mathlib partition counts, Finset sums, cardinality and rational arithmetic. The equivalence with the unguarded paper statement uses the Bateman–Erdős result cited in §4. The separate disproof imports the fixed TrureTuring theorem.",
+        "domains": "Allowed parts and coefficient indices are natural numbers with part zero excluded. The order is an integer, nonnegative deletion sizes index finite sets, and coefficient ratios are rational.",
+        "evidence": {
+          "audit_sha256": "463f6dbe4d08d86c8829effe2f9277bde4a0a5b20bf3512361aba619f638024d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "96bc11f10241e252db9cc7e8cba6ef6646fc4499f3491c6df2a5346c74d723a7"
+        },
+        "nonvacuity": "All positive natural numbers give an admissible set for every k since any finite deletion leaves consecutive positive integers. For each admissible A, the deletions imply infinity and the paper's positivity result applies on a common tail for n and n+1.",
+        "preparer": "site-publication-a66018dd8767317be862ab23d19e7878468ee50a",
+        "reviewer": "site-review-fbqcAwbBBMLO6eZvp8Sc2NkdQ0mNB1WAXik83rOSnog",
+        "source_sha256": "ef4813d1ed5d22d44a94386d9b40840de6954344b1a42768331aaeed7fbd0020",
+        "target_digest": "1113f337d3c459d58d4890726fd097341ff39deaee53ea02b6430d62d1f07357"
+      },
       "source": {
         "authors": [
           "Carlos Castaño-Bernard",
@@ -35,7 +59,7 @@
         "revision": "a66018dd8767317be862ab23d19e7878468ee50a",
         "sha256": "ef4813d1ed5d22d44a94386d9b40840de6954344b1a42768331aaeed7fbd0020"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1113f337d3c459d58d4890726fd097341ff39deaee53ea02b6430d62d1f07357"
     }
   }
