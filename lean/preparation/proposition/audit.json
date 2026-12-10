@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 the empty partition has no disallowed parts and contributes one regardless of membership of 1.",
+      "clause": "restricted-partitions",
+      "conclusion": "The cardinality is the ordinary restricted partition number that forms the coefficient sequence before taking an integer order.",
+      "definitions": "A natural partition records a multiset of positive parts, and the restriction retains it exactly when each part belongs to A.",
+      "dependencies": "Mathlib Nat.Partition.restricted and Finset.card supply the count. Inclusion of the empty partition matches the unit term of the product.",
+      "hypotheses": "The outer target assumes positive allowed parts, and membership in A is the only extra restriction on counted parts.",
+      "nonvacuity": "For example A equal to all positive naturals admits every partition, recovering the classical count rather than a trivial sequence.",
+      "quantifiers": "For every allowed-part set and each natural degree, the count ranges over all unordered partitions of that degree.",
+      "scope_and_credit": "The ordinary count is from §3 p. 6 and Appendix A p. 10 of the fixed paper. The conjecture applies a transform to this same count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero iterations give ordinary counts at k = 0. For Int.negSucc m the iteration length is m+1. At degree zero the predecessor is taken as zero.",
+      "clause": "integer-order-coefficients",
+      "conclusion": "The order-k sequence from the power series agrees coefficient by coefficient with the signed-iteration definition over ℚ.",
+      "definitions": "Backward difference multiplies the formal series by 1 − X and inclusive summation multiplies it by its inverse. Iterating gives the stated integer power.",
+      "dependencies": "The identity follows from coefficient arithmetic for multiplication by 1 − X and its inverse. The target uses iterate and a Finset.range sum.",
+      "hypotheses": "The parts are positive, so only finitely many factors can affect each coefficient even when A is infinite.",
+      "nonvacuity": "Inclusive partial sums include the degree-zero coefficient one, and the difference operator also preserves the constant term.",
+      "quantifiers": "The transform is defined for each integer k and each nonnegative degree, with distinct nonnegative and negative branches.",
+      "scope_and_credit": "Section 3 pp. 7–8 defines the full integer-order family. The order-zero refutation uses one member of the family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The difference uses zero at degree minus one. At n = 0 the denominator is one at every order and the zero-extension formula gives ratio one. The eventual comparison may start at any sufficiently large positive index.",
+      "clause": "adjacent-ratio-definition",
+      "conclusion": "The defined rational quotient has the same numerator, denominator, and index as both forms of the quotient in §4.",
+      "definitions": "The numerator is the backward difference of the order-k coefficient sequence, which is the order-(k+1) sequence by multiplication by 1 − X.",
+      "dependencies": "The quotient identity uses the preceding coefficient-transform clause, and eventual positivity supplies the domain for its use in the conjecture.",
+      "hypotheses": "The quotient agrees with the paper wherever the order-k coefficient is nonzero. Lean division is total and the comparison requires both denominators to be positive.",
+      "nonvacuity": "Eventual positivity from the deletion hypotheses makes both denominators positive for all sufficiently large n.",
+      "quantifiers": "For each A and integer order k, the frozen comparison uses the §4 ratio at indices n and n+1 of the same sequence.",
+      "scope_and_credit": "Section 4 p. 9 defines the exact quotient whose eventual strict decrease is conjectured by both authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j = 0 the only deletion is empty, so P_0 requires the nonempty set A itself to have gcd one. Negative indices impose no condition.",
+      "clause": "bateman-erdos-deletion-property",
+      "conclusion": "Property P_j holds exactly when |A| exceeds j and every complement after a j-element deletion has gcd one.",
+      "definitions": "Finset.card enforces the exact deletion size, extended cardinality expresses |A| > j, and the only-common-divisor test expresses gcd one.",
+      "dependencies": "The gcd formulation uses the characterization by natural common divisors. Extended cardinality handles finite and infinite allowed sets uniformly.",
+      "hypotheses": "The subset condition ensures that all deleted elements belong to A, and strict extended cardinality ensures a nonempty complement.",
+      "nonvacuity": "Taking A to contain every positive natural leaves a pair of consecutive integers beyond any finite deletion, so it satisfies each P_j.",
+      "quantifiers": "For fixed A and nonnegative j, the predicate checks every j-element subset S of A and every natural common divisor of its complement.",
+      "scope_and_credit": "The deletion condition is attributed by Castaño-Bernard and Luca to Bateman and Erdős in §3 p. 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 0 precisely the positive deletion sizes are required. For k < 0 all nonnegative sizes, including zero, are required.",
+      "clause": "universal-deletion-hypotheses",
+      "conclusion": "The Lean implication requires the same family of conditions before the threshold may be chosen, with no extra restriction on the order.",
+      "definitions": "Lean uses the natural-index deletion predicate from the preceding clause and casts j to ℤ only for comparison with k.",
+      "dependencies": "The paper's P_k holds automatically for k < 0 because the cardinality bound is automatic and a subset cannot have negative size. For k ≥ 0, P_(k+1) also gives P_k. Enlarge each k-element deletion by one part, so every common divisor of the original complement is a common divisor of the smaller complement and equals one.",
+      "hypotheses": "The list P_(k+1), P_(k+2), … means all larger integers. Negative entries are automatic because a finite deletion cannot have negative size.",
+      "nonvacuity": "The arbitrarily large required j force A to be infinite. The set of all positive naturals satisfies every required condition because every finite deletion leaves a consecutive pair.",
+      "quantifiers": "The quantifiers range over every integer k and every A consisting of positive parts, then over every nonnegative j with j > k.",
+      "scope_and_credit": "Conjecture 1 in §4 p. 9 is universal. The separately cited order-zero counterexample satisfies all conditions for that order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Although the Lean threshold may equal zero, n = 0 is skipped. Taking the maximum of the threshold, one, and the positivity threshold aligns the domains.",
+      "clause": "eventual-strict-decrease",
+      "conclusion": "The inequality has the same strict direction as Conjecture 1. Enlarging the threshold in either formulation gives exactly the same eventual property.",
+      "definitions": "Strict decrease is the adjacent comparison rho at n+1 less than rho at n. This is the adjacent form of the paper's strict tail monotonicity.",
+      "dependencies": "For k ≥ 0, P_(k+1) gives P_k, and the corollary of Bateman–Erdős Theorem 5 cited on p. 9 gives p^(k)(n) → ∞. For k < 0, the nonnegative ordinary coefficients have constant term one, and each inclusive partial sum preserves a positive term.",
+      "hypotheses": "At each positive n the Lean inequality is required when both order-k coefficients at n and n+1 are positive. These conditions hold for every n on a sufficiently late tail.",
+      "nonvacuity": "There is a single threshold beyond which both coefficients are positive at every adjacent pair of indices.",
+      "quantifiers": "The threshold N is existential for each admissible k and A, and the strict comparison applies to every natural index n from that threshold onward.",
+      "scope_and_credit": "The audited claim is the full Conjecture 1 from §4 p. 9. A strict increase arbitrarily late at k = 0 refutes it without deciding the k = −1 case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4ac3eae03b3653f38d7b87cccac986b51579dc2ddb07a18f5c1ffb746c29f7bd",
+  "repository": "lean4human/L4H-20261209-192207-76D1-CastanoBernardLucaPartitionRatioConjecture",
+  "reviewer_operation": "site-review-qTOBHcjS-2SZ4e9cOEUFj2gImB_ALfGtQorpPWzCpNA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README restates the ordinary count, integer-order series, and deletion property of §3, and the ratio and Conjecture 1 of §4. The six excerpts match the frozen manuscript and their Lean fragments match the frozen target. The quantifiers retain every integer order and every admissible positive-part set. For nonnegative orders, P_(k+1) implies P_k and the cited Bateman–Erdős result gives eventual positivity. For negative orders, repeated inclusive sums of the ordinary count retain its positive constant term. Enlarging the threshold makes both denominators positive throughout the tail, giving the paper's adjacent strict comparison. The frozen target has the same bytes as the independently recompiled target.",
+  "source_digest": "1867a4edfec0a564ef08f8c0439a22a58c92112d61e91953fcf8f750401ac865",
+  "target_id": "proposition"
+}
