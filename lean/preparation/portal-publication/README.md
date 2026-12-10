@@ -45,7 +45,7 @@ Location: Section 4, p. 9, Conjecture 1. The coefficients are defined at the end
 
 Castaño-Bernard and Luca posed the conjecture in the 2020 preprint. TrureTuring’s fixed refutation at order k = 0 constructs an infinite allowed-part set satisfying every positive-index deletion condition and giving arbitrarily late strict increases of the ratio. A counterexample at k = 0 refutes the universally quantified Conjecture 1.
 
-Previous manuscript commit: `117bd53d4d0f326e51070c53f3efaaf61467c851`
+Previous manuscript commit: `a66018dd8767317be862ab23d19e7878468ee50a`
 
 ## 中文题面
 

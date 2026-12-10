@@ -21,10 +21,10 @@ noncomputable def CBLPartitionRatio.coefficientAtOrder (A : Set ℕ) (k : ℤ) :
     ℕ → ℚ :=
   match k with
   | Int.ofNat m =>
-    Function.iterate CBLPartitionRatio.difference m
+    Nat.iterate CBLPartitionRatio.difference m
       (fun n => (CBLPartitionRatio.coefficient A n : ℚ))
   | Int.negSucc m =>
-    Function.iterate CBLPartitionRatio.summatory (m + 1)
+    Nat.iterate CBLPartitionRatio.summatory (m + 1)
       (fun n => (CBLPartitionRatio.coefficient A n : ℚ))
 
 /-- The ratio p^(k+1)(n) / p^(k)(n), using the difference formula of §4. -/
