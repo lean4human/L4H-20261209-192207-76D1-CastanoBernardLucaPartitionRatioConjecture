@@ -24,6 +24,30 @@
           "value": "该猜想把分拆数的最终严格对数凹性推广到任意受限分拆序列的高阶差分与累加。$k=-1$ 的情形与原文第 4 节讨论的通过 Tauber 型定理推导 Petersson 分拆极限公式的途径有关。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty partition gives coefficient one at zero. The backward difference uses zero at degree minus one. A positive tail threshold can always be obtained by enlarging N, and eventual positivity excludes zero denominators on that tail.",
+        "correspondence": {
+          "conclusion": "For each admissible pair there is a threshold after which each adjacent ratio is strictly smaller than its predecessor. Eventual positivity makes the guards on both denominators equivalent to this tail assertion.",
+          "correspondence": "The six excerpts link the frozen README to the count, integer-order transform, ratio, deletion predicate, quantifiers, and conclusion in the frozen Lean source. Since the preceding freeze, the README updates only its previous-manuscript pointer. The Lean change replaces two uses of Function.iterate with Nat.iterate and preserves both iteration counts.",
+          "definitions": "Restricted unordered Nat.Partitions give the ordinary series. Backward differences and inclusive partial sums implement integer powers of (1 − X), and the order-k ratio is the order-k backward difference divided by the order-k coefficient. Finset deletions and the common-divisor test express P_j.",
+          "hypotheses": "Every integer k and every set A of positive natural parts is quantified. Each nonnegative j strictly greater than k must satisfy P_j, and negative-index conditions in the paper are automatic.",
+          "reviewer": "site-review-qTOBHcjS-2SZ4e9cOEUFj2gImB_ALfGtQorpPWzCpNA",
+          "scope": "The target is the full universal conjecture. TrureTuring’s refutation of the order-zero specialization suffices for its negation. The negative-one special case and the distinct non-archimedean questions are outside the refutation claim.",
+          "source_statement": "Castaño-Bernard and Luca, On Petersson’s partition limit formula, arXiv:2011.14601v1, §4 p. 9, Conjecture 1. Section 3, pp. 6–8 and §4 p. 9 give the underlying count, powers, deletion property, and ratio."
+        },
+        "dependencies": "The frozen target uses Mathlib partition counts, Finset sums, extended cardinality, and rational arithmetic. For nonnegative k, the paper's cited Bateman–Erdős result gives eventual positivity from P_k, which follows from P_(k+1). For negative k, repeated inclusive sums retain the positive constant coefficient of the ordinary count. The separate k = 0 disproof imports the fixed TrureTuring theorem.",
+        "domains": "Allowed parts and coefficient indices are natural numbers with part zero excluded. The order is an integer, nonnegative deletion sizes index finite sets, and coefficient ratios are rational.",
+        "evidence": {
+          "audit_sha256": "5c2989044580f22ae030aae7bc1c0274f3d5b64c16f8dac281f52153361059bb",
+          "owner_pull_request": 3,
+          "proposal_sha256": "4ac3eae03b3653f38d7b87cccac986b51579dc2ddb07a18f5c1ffb746c29f7bd"
+        },
+        "nonvacuity": "All positive natural numbers give an admissible set for every k since any finite deletion leaves consecutive positive integers. For each admissible A, the deletions imply infinity and the paper's positivity result applies on a common tail for n and n+1.",
+        "preparer": "site-publication-8c60305923b4b631025f61b2394cbc710bbc3317",
+        "reviewer": "site-review-qTOBHcjS-2SZ4e9cOEUFj2gImB_ALfGtQorpPWzCpNA",
+        "source_sha256": "1867a4edfec0a564ef08f8c0439a22a58c92112d61e91953fcf8f750401ac865",
+        "target_digest": "f8d3cedb29da0eb0629a7c87df97dcd4a92426b5d92aa3bf3ad34d38012e7b4e"
+      },
       "source": {
         "authors": [
           "Carlos Castaño-Bernard",
@@ -35,7 +59,7 @@
         "revision": "8c60305923b4b631025f61b2394cbc710bbc3317",
         "sha256": "1867a4edfec0a564ef08f8c0439a22a58c92112d61e91953fcf8f750401ac865"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f8d3cedb29da0eb0629a7c87df97dcd4a92426b5d92aa3bf3ad34d38012e7b4e"
     }
   }
